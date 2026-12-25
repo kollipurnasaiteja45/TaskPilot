@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DayFlow — Smart AI To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Home / Landing Page View -->
+    <section id="home-view" class="home-page">
+      <header class="home-nav">
+        <div class="home-brand">TaskPilot</div>
+        <div class="home-nav-actions">
+          <button type="button" id="home-login-btn" class="btn-outline">Login</button>
+          <button type="button" id="home-signup-btn" class="btn-primary">Get Started</button>
+        </div>
+      </header>
+
+      <div class="home-hero">
+        <span class="home-badge">AI-Powered Daily Planner</span>
+        <h1>Plan your day clearly.<br />Finish what matters.</h1>
+        <p class="home-subtitle">
+          Organize tasks by date and time, track your daily streak, and let Gemini AI break big goals into simple, actionable steps—all saved securely to your personal account.
+        </p>
+        <div class="home-cta">
+          <button type="button" id="hero-start-btn" class="btn-home-primary">Create Free Account &rarr;</button>
+          <button type="button" id="hero-login-btn" class="btn-outline btn-home-secondary">I already have an account</button>
+        </div>
+      </div>
+
+      <div class="home-features">
+        <div class="feature-card">
+          <span class="feature-icon">📅</span>
+          <h3>Date &amp; Time Scheduling</h3>
+          <p>Plan today, tomorrow, or any future date. Unfinished tasks can move to the next day in one click.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">✨</span>
+          <h3>Gemini AI Breakdown</h3>
+          <p>Type a big goal and let AI turn it into timed, prioritized subtasks automatically.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🔥</span>
+          <h3>Daily Streak &amp; History</h3>
+          <p>Build consistency with a visual heatmap, completion stats, and full login &amp; task history.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login / Create Account View -->
+    <section id="login-view" class="card login-card hidden">
+      <button type="button" id="back-to-home-btn" class="back-home-link">&larr; Back to Home</button>
+      <h1>DayFlow ✨</h1>
+      <p class="subtitle">Your personal, AI-powered daily planner.</p>
+
+      <div class="auth-tabs">
+        <button type="button" id="auth-tab-login" class="auth-tab active">Login</button>
+        <button type="button" id="auth-tab-register" class="auth-tab">Create Account</button>
+      </div>
+
+      <form id="login-form">
+        <input type="text" id="username-input" placeholder="Person name / username" required />
+        <input type="password" id="password-input" placeholder="Password" required />
+        <p id="auth-error" class="auth-error hidden"></p>
+        <p id="auth-success" class="auth-success hidden"></p>
+        <button type="submit" id="auth-submit-btn" class="btn-primary">Login</button>
+      </form>
+    </section>
+
+    <!-- Main App View -->
+    <main id="app-view" class="hidden app-shell">
+      <!-- Left Sidebar Menu -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <button type="button" id="sidebar-close" class="sidebar-close" aria-label="Close menu">&times;</button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button type="button" class="side-item active" data-tab="dashboard">
+            <span>DASHBOARD</span>
+            <span class="side-arrow">&raquo;</span>
+          </button>
+          <button type="button" class="side-item" data-tab="planner">
+            <span>DAILY PLANNER</span>
+            <span class="side-arrow">&raquo;</span>
+          </button>
+          <button type="button" class="side-item" data-action="today">
+            <span>TODAY'S TASKS</span>
+            <span class="side-arrow">&raquo;</span>
+          </button>
+          <button type="button" class="side-item" data-action="tomorrow">
+            <span>TOMORROW'S TASKS</span>
+            <span class="side-arrow">&raquo;</span>
+          </button>
+          <button type="button" class="side-item" data-action="high">
+            <span>HIGH PRIORITY</span>
+            <span class="side-arrow">&raquo;</span>
+          </button>
+          <button type="button" class="side-item" data-tab="focus">
+            <span>FOCUS TIMER</span>
+            <span class="side-arrow">&raquo;</span>
+          </button>
+          <button type="button" class="side-item" data-tab="notes">
+            <span>QUICK NOTES</span>
+            <span class="side-arrow">&raquo;</span>
+          </button>
+          <button type="button" class="side-item" data-tab="history">
+            <span>HISTORY &amp; STATS</span>
+            <span class="side-arrow">&raquo;</span>
+          </button>
+          <button type="button" class="side-item" data-action="streak">
+            <span>DAILY STREAK</span>
+            <span class="side-arrow">&raquo;</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <span class="sidebar-avatar" id="sidebar-avatar">U</span>
+            <div class="sidebar-user-info">
+              <strong id="sidebar-username">User</strong>
+              <span>Active Workspace</span>
+            </div>
+          </div>
+          <button type="button" class="side-item side-logout" id="sidebar-logout">
+            <span>LOGOUT</span>
+            <span class="side-arrow">&raquo;</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Main Content Area -->
+      <div class="main-content">
+        <header class="top-bar">
+          <div class="top-left">
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open menu">&#9776;</button>
+            <h1>DayFlow ✨</h1>
+          </div>
+          <div class="user-actions">
+            <p class="welcome-text">Hello, <strong id="display-username"></strong></p>
+            <button id="logout-btn" class="btn-outline btn-logout" title="Logout">
+              Logout
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dashboard Panel -->
+        <div id="dashboard-panel" class="panel-view">
+          <section class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-num" id="dash-rate">0%</span>
+              <span class="stat-label">Completion Rate</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num text-success" id="dash-today">0 / 0</span>
+              <span class="stat-label">Done Today</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="dash-streak">0d</span>
+              <span class="stat-label">Active Streak</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num text-primary" id="dash-high">0</span>
+              <span class="stat-label">High Priority Left</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="dash-card-header">
+              <h2 class="section-title" style="margin-bottom: 0;">Category Breakdown</h2>
+              <span class="dash-sub" id="dash-total-label">0 total tasks</span>
+            </div>
+            <div id="dash-categories" class="dash-bars"></div>
+          </section>
+
+          <div class="dash-two-col">
+            <section class="card" style="margin-bottom: 0;">
+              <h2 class="section-title">Focus (High Priority)</h2>
+              <div id="dash-high-list" class="dash-mini-list"></div>
+            </section>
+
+            <section class="card" style="margin-bottom: 0;">
+              <h2 class="section-title">Upcoming Tomorrow</h2>
+              <div id="dash-tomorrow-list" class="dash-mini-list"></div>
+            </section>
+          </div>
+
+          <section class="card" style="margin-top: 16px;">
+            <div class="dash-card-header">
+              <h2 class="section-title" style="margin-bottom: 0;">AI Daily Review</h2>
+              <button type="button" id="ai-review-btn" class="btn-ai btn-sm">✨ Generate Review</button>
+            </div>
+            <p id="ai-review-text" class="dash-mini-empty">Click the button above for a quick summary of today's progress.</p>
+          </section>
+        </div>
+
+        <!-- Planner Panel -->
+        <div id="planner-panel" class="panel-view hidden">
+          <section class="card date-bar">
+            <button id="prev-day" class="btn-icon" title="Previous Day">&larr;</button>
+            <div class="date-controls">
+              <input type="date" id="date-picker" />
+              <div class="quick-dates">
+                <button type="button" id="btn-today" class="chip">Today</button>
+                <button type="button" id="btn-tomorrow" class="chip">Tomorrow</button>
+              </div>
+            </div>
+            <button id="next-day" class="btn-icon" title="Next Day">&rarr;</button>
+          </section>
+
+          <section class="progress-section">
+            <div class="progress-header">
+              <span id="date-label">Today's Tasks</span>
+              <span id="progress-text">0 / 0 completed</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </section>
+
+          <section class="card add-card">
+            <form id="task-form">
+              <input type="text" id="task-title" placeholder="What needs to be done? (or a big goal for AI)" required />
+              <div class="form-row">
+                <input type="date" id="task-date" required />
+                <input type="time" id="task-time" />
+                <select id="task-priority" title="Priority">
+                  <option value="High">High Priority</option>
+                  <option value="Medium" selected>Medium Priority</option>
+                  <option value="Low">Low Priority</option>
+                </select>
+                <select id="task-category" title="Category">
+                  <option value="Personal" selected>Personal</option>
+                  <option value="Study">Study</option>
+                  <option value="Work">Work</option>
+                  <option value="Health">Health</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <button type="submit" class="btn-primary" style="flex: 1;">Add Task</button>
+                <button type="button" id="ai-btn" class="btn-ai" style="flex: 1;">✨ AI Plan</button>
+              </div>
+            </form>
+            <p id="ai-status" class="ai-status hidden">Gemini AI is breaking down your goal...</p>
+          </section>
+
+          <div class="search-row">
+            <input type="text" id="task-search" placeholder="Search tasks by keyword..." style="flex: 2;" />
+            <select id="category-filter" style="flex: 1;">
+              <option value="all">All Categories</option>
+              <option value="Personal">Personal</option>
+              <option value="Study">Study</option>
+              <option value="Work">Work</option>
+              <option value="Health">Health</option>
+            </select>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-chips">
+              <button type="button" class="chip filter-chip active" data-filter="all">All</button>
+              <button type="button" class="chip filter-chip" data-filter="High">High</button>
+              <button type="button" class="chip filter-chip" data-filter="pending">Pending</button>
+              <button type="button" class="chip filter-chip" data-filter="completed">Completed</button>
+            </div>
+            <button type="button" id="move-tomorrow-btn" class="btn-outline btn-sm">Move unfinished &rarr; Next day</button>
+          </div>
+
+          <section class="task-list-section">
+            <ul id="task-list" class="task-list"></ul>
+            <p id="empty-state" class="empty-state hidden">No tasks match this view. Add one above or use ✨ AI Plan!</p>
+          </section>
+        </div>
+
+        <!-- Focus Timer Panel -->
+        <div id="focus-panel" class="panel-view hidden">
+          <section class="card focus-card">
+            <h2 class="section-title">Pomodoro Focus Timer</h2>
+            <p class="subtitle">Work in focused 25-minute sessions.</p>
+            <div id="timer-display" class="timer-display">25:00</div>
+            <div class="timer-presets">
+              <button type="button" class="chip" data-mins="25">25m Focus</button>
+              <button type="button" class="chip" data-mins="15">15m Sprint</button>
+              <button type="button" class="chip" data-mins="5">5m Break</button>
+            </div>
+            <div class="timer-controls">
+              <button type="button" id="timer-start" class="btn-primary">Start</button>
+              <button type="button" id="timer-pause" class="btn-outline">Pause</button>
+              <button type="button" id="timer-reset" class="btn-outline">Reset</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Quick Notes Panel -->
+        <div id="notes-panel" class="panel-view hidden">
+          <section class="card">
+            <h2 class="section-title">Quick Notes</h2>
+            <form id="note-form">
+              <textarea id="note-input" rows="3" placeholder="Jot down an idea, reminder, or study note..." required></textarea>
+              <button type="submit" class="btn-primary" style="margin-top: 8px;">Save Note</button>
+            </form>
+          </section>
+          <div id="notes-list" class="notes-list"></div>
+        </div>
+
+        <!-- History Panel -->
+        <div id="history-panel" class="panel-view hidden">
+          <section class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-num" id="stat-logins">0</span>
+              <span class="stat-label">Total Logins</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="stat-total">0</span>
+              <span class="stat-label">All Tasks</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num text-success" id="stat-completed">0</span>
+              <span class="stat-label">Completed</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num text-primary" id="stat-pending">0</span>
+              <span class="stat-label">Pending</span>
+            </div>
+          </section>
+
+          <section id="streak-section" class="card streak-card">
+            <div class="streak-header">
+              <h2 class="section-title" style="margin-bottom: 0;">Daily Participation Streak</h2>
+              <div class="streak-badges">
+                <span class="streak-pill">🔥 Current: <strong id="current-streak">0</strong> days</span>
+                <span class="streak-pill">🏆 Best: <strong id="longest-streak">0</strong> days</span>
+              </div>
+            </div>
+
+            <div class="heatmap-scroll">
+              <div class="heatmap-months" id="heatmap-months"></div>
+              <div class="heatmap-body">
+                <div class="heatmap-days">
+                  <span></span>
+                  <span>Mon</span>
+                  <span></span>
+                  <span>Wed</span>
+                  <span></span>
+                  <span>Fri</span>
+                  <span></span>
+                </div>
+                <div class="heatmap-grid" id="heatmap-grid"></div>
+              </div>
+            </div>
+
+            <div class="heatmap-legend">
+              <span>Less</span>
+              <span class="heat-cell lvl-0"></span>
+              <span class="heat-cell lvl-1"></span>
+              <span class="heat-cell lvl-2"></span>
+              <span class="heat-cell lvl-3"></span>
+              <span>More</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 class="section-title">Recent Logins</h2>
+            <ul id="login-history-list" class="login-history-list"></ul>
+          </section>
+
+          <section class="card">
+            <div class="dash-card-header">
+              <h2 class="section-title" style="margin-bottom: 0;">All Previous &amp; Scheduled Tasks</h2>
+              <button type="button" id="export-csv-btn" class="btn-outline btn-sm">Download CSV</button>
+            </div>
+            <div id="task-history-list" class="history-groups"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Inline Edit Task Modal -->
+      <div id="edit-modal" class="modal-overlay hidden">
+        <div class="card modal-card">
+          <h2 class="section-title">Edit Task</h2>
+          <form id="edit-task-form">
+            <input type="hidden" id="edit-task-id" />
+            <input type="text" id="edit-task-title" required />
+            <div class="form-row">
+              <input type="date" id="edit-task-date" required />
+              <input type="time" id="edit-task-time" />
+            </div>
+            <div class="form-row">
+              <select id="edit-task-priority">
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+              </select>
+              <select id="edit-task-category">
+                <option value="Personal">Personal</option>
+                <option value="Study">Study</option>
+                <option value="Work">Work</option>
+                <option value="Health">Health</option>
+              </select>
+            </div>
+            <div class="form-row" style="margin-top: 6px;">
+              <button type="submit" class="btn-primary" style="flex: 1;">Save Changes</button>
+              <button type="button" id="edit-cancel-btn" class="btn-outline" style="flex: 1;">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+  <!-- Custom Blue Chevron Arrow Cursor -->
+  <div id="cursor-dot" class="cursor-dot">
+    <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 2L24 24L18 24L14 13L10 24L4 24L14 2Z" fill="#003d82" stroke="#002652" stroke-width="1.2" stroke-linejoin="miter"/>
+    </svg>
+  </div>
+  <div id="cursor-ring" class="cursor-ring"></div>
+  <script src="script.js"></script>
+</body>
+</html>
